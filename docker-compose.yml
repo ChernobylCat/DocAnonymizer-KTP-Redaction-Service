@@ -1,0 +1,28 @@
+services:
+  gateway:
+    build: 
+      context: ./gateway
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - INFERENCE_URL=http://inference:5000/detect
+    depends_on:
+      - inference
+    networks:
+      - docnet
+
+  inference:
+    build: 
+      context: ./inference
+      dockerfile: Dockerfile
+    expose:
+      - "5000"
+    environment:
+      - MODEL_PATH=./models/yolov8n.pt
+    networks:
+      - docnet
+
+networks:
+  docnet:
+    driver: bridge
